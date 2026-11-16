@@ -154,7 +154,7 @@
 
   <a class="back" href="#home">← home</a>
 
-  <p class="about">I’m a <strong>3rd-year at UMich studying computer science</strong>, and I like finding free ways to do things. I’m into full-stack product work — APIs, data pipelines, and the interfaces people actually use. Full-time eater, part-time runner.</p>
+  <p class="about">I’m a <strong>3rd-year at UMich studying computer science</strong>, and I like finding free ways to do things. I’m into creating tools and apps that make people's lives easier, across full-stack products, APIs, and data pipelines. Full-time eater, part-time runner.</p>
 
   <section class="section">
     <h2>Tech stack</h2>
@@ -180,8 +180,8 @@
       <li>finding new long-run routes</li>
       <li>slop bowls</li>
       <li>basketball</li>
-      <li>nature documentaries</li>
-      <li>studio ghibli</li>
+      <li>nature documentaries starring david attenborough</li>
+      <li>studio ghibli films</li>
     </ul>
   </section>
 
@@ -239,16 +239,16 @@
   <section class="section">
     <h2>Problem</h2>
     <ul class="blist">
-      <li>I wanted a PDF extraction API that could serve more than one integration</li>
+      <li>I wanted a PDF extraction API that could easily fetch any data from any PDF</li>
       <li>Manually copying fields slows down document processing</li>
-      <li>Different clients need different fields from the same PDF</li>
+      <li>Traditional OCR is expensive and only gives raw text</li>
     </ul>
   </section>
 
   <section class="section">
     <h2>Constraints</h2>
     <ul class="blist">
-      <li>The caller controls the output format, and extraction can outlast an HTTP request</li>
+      <li>Caller chooses the output format, and extraction runs asynchronously in the background</li>
       <li>Validate PDF and JSON schema before queuing work</li>
       <li>Keep track of jobs so clients can check status later</li>
     </ul>
@@ -261,21 +261,21 @@
       <li>Store PDF in Supabase Storage and record job state in Postgres</li>
       <li>Use Gemini to extract fields, then validate JSON against requested schema</li>
     </ul>
-  </section>
-
-  <section class="section">
-    <h2>What the user gets</h2>
-    <ul class="blist">
-      <li>The client gets a job ID immediately and can keep working while extraction runs</li>
-      <li>Poll for job status and retrieve structured JSON</li>
-      <li>Enable email notifications for job completion</li>
-    </ul>
     <div class="demo-shots">
       <figure class="demo-shot">
         <img src="assets/sift-job-completed.png" width="756" height="428" alt="Sift job response: status COMPLETED with extracted JSON for a Google Cloud invoice — vendor Google Cloud, total 42.17, date 2026-04-03." />
         <figcaption>Job result — structured JSON from a PDF extract</figcaption>
       </figure>
     </div>
+  </section>
+
+  <section class="section">
+    <h2>What the user gets</h2>
+    <ul class="blist">
+      <li>The client gets a job ID instantly and can keep working while extraction runs</li>
+      <li>Poll for job status and retrieve structured JSON</li>
+      <li>Enable email notifications for job completion</li>
+    </ul>
   </section>
 
   <section class="section">
@@ -299,16 +299,16 @@
   <section class="section">
     <h2>Problem</h2>
     <ul class="blist">
-      <li>Ideas are easy; turning them into a plan takes work</li>
-      <li>Picking a destination and the activities for each day is time-consuming</li>
-      <li>Itineraries created from free text are hard to review, edit, or reuse</li>
+      <li>You know where to go, but not what to do there</li>
+      <li>Planning out day-to-day plans is time-consuming</li>
+      <li>Itineraries found online are static + hard to review and combine</li>
     </ul>
   </section>
 
   <section class="section">
     <h2>Constraints</h2>
     <ul class="blist">
-      <li>Users describe their trip in free text, and the final plan must be editable</li>
+      <li>Users describe their trip details (dates traveling, interests, budget), and the final plan must be editable</li>
       <li>Validate the generated itinerary’s structure before saving it</li>
       <li>Keep a saved plan visible even while a new one is being created</li>
     </ul>
@@ -326,9 +326,9 @@
   <section class="section">
     <h2>What the user gets</h2>
     <ul class="blist">
-      <li>You type a description and a few preferences, and the itinerary appears day by day</li>
+      <li>You supply a destination, budget, and preferences, then the itinerary appears day by day with activites and costs</li>
       <li>Review the itinerary and edit the days, activities, and times</li>
-      <li>Adjust plans for a full group without losing an existing itinerary</li>
+      <li>Save the itinerary straight to your calendar</li>
     </ul>
   </section>
 
@@ -354,25 +354,25 @@
   <section class="section">
     <h2>Problem</h2>
     <ul class="blist">
-      <li>Goals slip because they stay private</li>
-      <li>Goals slip when there is no structure or accountability</li>
-      <li>The first version used Google Sheets, so it needed a proper app</li>
+      <li>Goals slip when you trust yourself to stay accountable</li>
+      <li>Motivation fades when you're doing it alone</li>
     </ul>
   </section>
 
   <section class="section">
     <h2>Constraints</h2>
     <ul class="blist">
-      <li>Accountability should come from other people, not just self-reported check-ins</li>
+      <li>Solo tracking is unreliable while consistency is stronger when progress is visible to others and users arent doing it alone</li>
       <li>Keep check-ins verifiable so progress can be trusted</li>
-      <li>Show weekly goals and community activity at a glance</li>
+      <li>Show weekly goals and community activity to foster motivation</li>
     </ul>
   </section>
 
   <section class="section">
     <h2>Solution</h2>
     <ul class="blist">
-      <li>A weekly commitment starts when a user sets a goal, then invites others to join and post proof</li>
+      <li>Create goal groups to build community of like-minded people to achieve goals together</li>
+      <li>Daily-weekly commitment posts keeps users accountable</li>
       <li>Use Supabase for authentication, real-time updates, and media storage</li>
     </ul>
   </section>
@@ -381,8 +381,8 @@
     <h2>What the user gets</h2>
     <ul class="blist">
       <li>Once you join, you check in with proof and see everyone else’s progress</li>
-      <li>Post proof of your progress, then view the community leaderboard</li>
-      <li>Create a new commitment club or join an existing one</li>
+      <li>Missing check-in calls you out to endorse accountability</li>
+      <li>Connect with like-minded people to achieve a common objective</li>
     </ul>
   </section>
 
@@ -408,9 +408,8 @@
   <section class="section">
     <h2>Problem</h2>
     <ul class="blist">
-      <li>Recruiting emails tell me what’s next — but they’re buried in my inbox</li>
+      <li>Spreadsheet takes too long to update and does not stay in sync</li>
       <li>Application emails arrive in my inbox, but their next steps are easy to miss</li>
-      <li>A spreadsheet takes too long to update and does not stay in sync</li>
     </ul>
   </section>
 
@@ -430,15 +429,6 @@
       <li>Review imports in the dashboard, then save approved applications through a Cloudflare Worker</li>
       <li>Store the latest stage and upcoming steps in Cloudflare D1</li>
     </ul>
-  </section>
-
-  <section class="section">
-    <h2>What the user gets</h2>
-    <ul class="blist">
-      <li>Open the dashboard to see each application and the next step, without searching email</li>
-      <li>See every application in one place, grouped by stage</li>
-      <li>Review the next step and due date for each application</li>
-    </ul>
     <div class="demo-shots">
       <figure class="demo-shot">
         <img src="assets/internship-pipeline-flow.png" width="2388" height="1072" alt="Internship Pipeline overview: 15 tracked roles, 3 interviewing, 1 offer, 3 open assessments, and an application-flow diagram from Applied through OA, interviews, and offers." />
@@ -449,6 +439,15 @@
         <figcaption>Applications — status, stage, and what’s next</figcaption>
       </figure>
     </div>
+  </section>
+
+  <section class="section">
+    <h2>What the user gets</h2>
+    <ul class="blist">
+      <li>Open the dashboard to see each application and the next step, without searching email</li>
+      <li>See every application in one place, grouped by stage</li>
+      <li>Review the next step and due date for each application</li>
+    </ul>
   </section>
 
   <section class="section">
@@ -473,7 +472,8 @@
   <section class="section">
     <h2>Problem</h2>
     <ul class="blist">
-      <li>Tracking spending across cards usually means paying for a subscription or paying to integrate with Plaid</li>
+      <li>Tracking spending across cards usually requires a paid subscription or paying to integrate with Plaid</li>
+      <li>Bank alerts are unstructured and inconsistent across banks</li>
     </ul>
   </section>
 
@@ -481,15 +481,18 @@
     <h2>Constraints</h2>
     <ul class="blist">
       <li>$0 Budget</li>
+      <li>Scheduled runs require idempotent ingestion to prevent duplication transactions</li>
+      <li>Unstandardized bank emails must map to a single SQL schema</li>
     </ul>
   </section>
 
   <section class="section">
-    <h2>User Experience</h2>
-    <ul class="blist">
-      <li>Set up once, it runs at any cadence in the background</li>
-      <li>Everything lands in Supabase UI automatically</li>
-      <li>Query it and build any aggregation</li>
+    <h2>Solution</h2>
+    <p class="diagram-label first">Key decisions</p>
+    <ul class="blist kd">
+      <li>Ingst bank email alerts to track transactions instead of paying for Plaid</li>
+      <li>Categorize and structure transactions with Gemini</li>
+      <li>Query and analyze spending in the Supabase UI instead of building custom frontend</li>
     </ul>
     <div class="demo-shots">
       <figure class="demo-shot">
@@ -500,12 +503,11 @@
   </section>
 
   <section class="section">
-    <h2>Solution</h2>
-    <p class="diagram-label first">Key decisions</p>
-    <ul class="blist kd">
-      <li>Use Email alerts to track transactions instead of paying for Plaid</li>
-      <li>Use Gemini to categorize and structure transactions</li>
-      <li>Use Supabase UI to query and analyze spending instead of building a frontend</li>
+    <h2>What the user gets</h2>
+    <ul class="blist">
+      <li>Set up once and run background jobs on any schedule</li>
+      <li>Structured transactions lands in Supabase UI automatically</li>
+      <li>Query your data with SQL and build any aggregation</li>
     </ul>
   </section>
 
