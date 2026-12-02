@@ -180,8 +180,8 @@
       <li>finding new long-run routes</li>
       <li>slop bowls</li>
       <li>basketball</li>
-      <li>nature documentaries starring david attenborough</li>
-      <li>studio ghibli films</li>
+      <li>nature documentaries narrated by David Attenborough</li>
+      <li>Studio Ghibli films</li>
     </ul>
   </section>
 
@@ -281,7 +281,7 @@
   <section class="section">
     <h2>System design</h2>
     <img class="sys-diagram sys-diagram-light" src="assets/sift-architecture.svg" width="1280" height="720" alt="Sift system architecture diagram: an API client posts PDFs to FastAPI, which enqueues the job in Redis, stores the PDF and job state in Supabase, and hands work to a Celery worker. The worker extracts with Google Gemini, writes results back to Supabase, and can optionally email via Resend; the client reads the JSON." />
-    <img class="sys-diagram sys-diagram-dark" src="assets/sift-architecture-dark.svg" width="1280" height="720" alt="" aria-hidden="true" />
+    <img class="sys-diagram sys-diagram-dark" src="assets/sift-architecture-dark.svg?v=20261201" width="1280" height="720" alt="Sift system architecture diagram: an API client posts PDFs to FastAPI, which enqueues the job in Redis, stores the PDF and job state in Supabase, and hands work to a Celery worker. The worker extracts with Google Gemini, writes results back to Supabase, and can optionally email via Resend; the client reads the JSON." />
   </section>
 </main>
 
@@ -326,7 +326,7 @@
   <section class="section">
     <h2>What the user gets</h2>
     <ul class="blist">
-      <li>You supply a destination, budget, and preferences, then the itinerary appears day by day with activites and costs</li>
+      <li>You supply a destination, budget, and preferences, then the itinerary appears day by day with activities and costs</li>
       <li>Review the itinerary and edit the days, activities, and times</li>
       <li>Save the itinerary straight to your calendar</li>
     </ul>
@@ -335,7 +335,7 @@
   <section class="section">
     <h2>System design</h2>
     <img class="sys-diagram sys-diagram-light" src="assets/travel-planner-architecture.svg" width="1280" height="720" alt="AI Itinerary and Travel Planner architecture diagram: a traveler enters a trip request in a React app, which asks a Supabase Edge Function to generate a plan; the function sends the prompt to Google Gemini and returns the itinerary text, and the app saves the parsed plan in browser localStorage." />
-    <img class="sys-diagram sys-diagram-dark" src="assets/travel-planner-architecture-dark.svg" width="1280" height="720" alt="" aria-hidden="true" />
+    <img class="sys-diagram sys-diagram-dark" src="assets/travel-planner-architecture-dark.svg?v=20261201" width="1280" height="720" alt="AI Itinerary and Travel Planner architecture diagram: a traveler enters a trip request in a React app, which asks a Supabase Edge Function to generate a plan; the function sends the prompt to Google Gemini and returns the itinerary text, and the app saves the parsed plan in browser localStorage." />
   </section>
 </main>
 
@@ -362,7 +362,7 @@
   <section class="section">
     <h2>Constraints</h2>
     <ul class="blist">
-      <li>Solo tracking is unreliable while consistency is stronger when progress is visible to others and users arent doing it alone</li>
+      <li>Solo tracking is unreliable while consistency is stronger when progress is visible to others and users aren’t doing it alone</li>
       <li>Keep check-ins verifiable so progress can be trusted</li>
       <li>Show weekly goals and community activity to foster motivation</li>
     </ul>
@@ -372,7 +372,7 @@
     <h2>Solution</h2>
     <ul class="blist">
       <li>Create goal groups to build community of like-minded people to achieve goals together</li>
-      <li>Daily-weekly commitment posts keeps users accountable</li>
+      <li>Daily or weekly commitment posts keep users accountable</li>
       <li>Use Supabase for authentication, real-time updates, and media storage</li>
     </ul>
   </section>
@@ -381,7 +381,7 @@
     <h2>What the user gets</h2>
     <ul class="blist">
       <li>Once you join, you check in with proof and see everyone else’s progress</li>
-      <li>Missing check-in calls you out to endorse accountability</li>
+      <li>Missed check-ins are visible to the group</li>
       <li>Connect with like-minded people to achieve a common objective</li>
     </ul>
   </section>
@@ -389,7 +389,7 @@
   <section class="section">
     <h2>System design</h2>
     <img class="sys-diagram sys-diagram-light" src="assets/lockedin-architecture.svg" width="1280" height="720" alt="LockedIn system architecture diagram: a React Native app signs in through Supabase Auth, persists the session in AsyncStorage, and talks to the Supabase Data API, which reads and writes Postgres with row-level security. Postgres functions handle group actions and apply changes back to Postgres for check-ins and the feed." />
-    <img class="sys-diagram sys-diagram-dark" src="assets/lockedin-architecture-dark.svg" width="1280" height="720" alt="" aria-hidden="true" />
+    <img class="sys-diagram sys-diagram-dark" src="assets/lockedin-architecture-dark.svg?v=20261201" width="1280" height="720" alt="LockedIn system architecture diagram: a React Native app signs in through Supabase Auth, persists the session in AsyncStorage, and talks to the Supabase Data API, which reads and writes Postgres with row-level security. Postgres functions handle group actions and apply changes back to Postgres for check-ins and the feed." />
   </section>
 </main>
 
@@ -408,7 +408,7 @@
   <section class="section">
     <h2>Problem</h2>
     <ul class="blist">
-      <li>Spreadsheet takes too long to update and does not stay in sync</li>
+      <li>Updating a spreadsheet takes too long, and it falls out of sync with my application emails</li>
       <li>Application emails arrive in my inbox, but their next steps are easy to miss</li>
     </ul>
   </section>
@@ -453,7 +453,7 @@
   <section class="section">
     <h2>System design</h2>
     <img class="sys-diagram sys-diagram-light" src="assets/internship-pipeline-architecture.svg" width="1280" height="720" alt="Internship Pipeline system architecture diagram: an owner opens a browser app that signs in through Google Identity Services, reads mail from Gmail, and talks to a Cloudflare Worker, which reads and writes application records in Cloudflare D1." />
-    <img class="sys-diagram sys-diagram-dark" src="assets/internship-pipeline-architecture-dark.svg" width="1280" height="720" alt="" aria-hidden="true" />
+    <img class="sys-diagram sys-diagram-dark" src="assets/internship-pipeline-architecture-dark.svg?v=20261201" width="1280" height="720" alt="Internship Pipeline system architecture diagram: an owner opens a browser app that signs in through Google Identity Services, reads mail from Gmail, and talks to a Cloudflare Worker, which reads and writes application records in Cloudflare D1." />
   </section>
 </main>
 
@@ -481,7 +481,7 @@
     <h2>Constraints</h2>
     <ul class="blist">
       <li>$0 Budget</li>
-      <li>Scheduled runs require idempotent ingestion to prevent duplication transactions</li>
+      <li>Scheduled runs require idempotent ingestion to prevent duplicate transactions</li>
       <li>Unstandardized bank emails must map to a single SQL schema</li>
     </ul>
   </section>
@@ -490,9 +490,9 @@
     <h2>Solution</h2>
     <p class="diagram-label first">Key decisions</p>
     <ul class="blist kd">
-      <li>Ingst bank email alerts to track transactions instead of paying for Plaid</li>
+      <li>Ingest bank email alerts to track transactions instead of paying for Plaid</li>
       <li>Categorize and structure transactions with Gemini</li>
-      <li>Query and analyze spending in the Supabase UI instead of building custom frontend</li>
+      <li>Query and analyze spending in the Supabase UI instead of building a custom frontend</li>
     </ul>
     <div class="demo-shots">
       <figure class="demo-shot">
@@ -506,15 +506,15 @@
     <h2>What the user gets</h2>
     <ul class="blist">
       <li>Set up once and run background jobs on any schedule</li>
-      <li>Structured transactions lands in Supabase UI automatically</li>
+      <li>Structured transactions are saved to Supabase automatically</li>
       <li>Query your data with SQL and build any aggregation</li>
     </ul>
   </section>
 
   <section class="section">
-    <h2>System Design</h2>
+    <h2>System design</h2>
     <img class="sys-diagram sys-diagram-light" src="assets/receipts-system-design.svg" width="1780" height="722" alt="Receipts system design diagram: GCP Cloud Run triggers a Python service on a daily or weekly schedule. The Python service reads emails from Gmail, sends them to the Gemini API to get transactions, and stores the transactions in Supabase, which the user queries." />
-    <img class="sys-diagram sys-diagram-dark" src="assets/receipts-system-design-dark.svg" width="1280" height="720" alt="" aria-hidden="true" />
+    <img class="sys-diagram sys-diagram-dark" src="assets/receipts-system-design-dark.svg?v=20261201" width="1280" height="720" alt="Receipts system design diagram: GCP Cloud Run triggers a Python service on a daily or weekly schedule. The Python service reads emails from Gmail, sends them to the Gemini API to get transactions, and stores the transactions in Supabase, which the user queries." />
     <p class="diagram-label">Implementation details</p>
     <ul class="blist">
       <li>Batch transactions in Gemini calls to stay within Gemini Free Tier</li>

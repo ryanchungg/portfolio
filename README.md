@@ -5,7 +5,7 @@ A clean, simple personal site (HTML + CSS + vanilla JS). Hash-routed pages, ligh
 ## Run locally
 
 ```bash
-npm run dev
+python3 -m http.server 3847 --bind 127.0.0.1
 ```
 
 Open [http://127.0.0.1:3847](http://127.0.0.1:3847).
