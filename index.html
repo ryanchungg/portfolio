@@ -280,8 +280,8 @@
 
   <section class="section">
     <h2>System design</h2>
-    <img class="sys-diagram sys-diagram-light" src="assets/sift-architecture.png" width="1280" height="720" alt="Sift system architecture diagram: an API client posts PDFs to FastAPI, which enqueues the job in Redis, stores the PDF and job state in Supabase, and hands work to a Celery worker. The worker extracts with Google Gemini, writes results back to Supabase, and can optionally email via Resend; the client reads the JSON." />
-    <img class="sys-diagram sys-diagram-dark" src="assets/sift-architecture-dark.png" width="1280" height="720" alt="" aria-hidden="true" />
+    <img class="sys-diagram sys-diagram-light" src="assets/sift-architecture.svg" width="1280" height="720" alt="Sift system architecture diagram: an API client posts PDFs to FastAPI, which enqueues the job in Redis, stores the PDF and job state in Supabase, and hands work to a Celery worker. The worker extracts with Google Gemini, writes results back to Supabase, and can optionally email via Resend; the client reads the JSON." />
+    <img class="sys-diagram sys-diagram-dark" src="assets/sift-architecture-dark.svg" width="1280" height="720" alt="" aria-hidden="true" />
   </section>
 </main>
 
