@@ -1,7 +1,8 @@
   (function () {
-    var pageIds = ['page-home', 'page-projects', 'page-experience', 'page-about', 'page-links', 'page-sift', 'page-receipts', 'page-travel-planner', 'page-lockedin', 'page-internship-pipeline'];
+    var pageIds = ['page-home', 'page-projects', 'page-experience', 'page-about', 'page-links', 'page-sift', 'page-receipts', 'page-travel-planner', 'page-lockedin', 'page-internship-pipeline', 'page-trace'];
     var routes = {
       '#home': 'page-home',
+      '#trace': 'page-trace',
       '#projects': 'page-projects',
       '#experience': 'page-experience',
       '#about': 'page-about',
@@ -14,6 +15,7 @@
     };
     var titles = {
       'page-home': 'Ryan Chung',
+      'page-trace': 'Trace — Ryan Chung',
       'page-projects': 'projects — Ryan Chung',
       'page-experience': 'experience — Ryan Chung',
       'page-about': 'about — Ryan Chung',

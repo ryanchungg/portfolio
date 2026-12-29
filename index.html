@@ -75,6 +75,11 @@
   <a class="back" href="#home">← home</a>
 
   <div class="toc toc-dated">
+    <a class="toc-row" href="#trace">
+      <span class="toc-link">Trace</span>
+      <span class="toc-desc">see where a connection slows down or fails</span>
+      <span class="toc-date">Dec 2026</span>
+    </a>
     <a class="toc-row" href="#internship-pipeline">
       <span class="toc-link">Internship Pipeline</span>
       <span class="toc-desc">recruiting emails in, an application tracker out</span>
@@ -222,6 +227,70 @@
       <span class="toc-link">strava</span>
     </a>
   </div>
+</main>
+
+<!-- ================= PROJECT PAGE: trace ================= -->
+<main class="wrap" id="page-trace" hidden>
+  <header class="band"><a class="band-name" href="#home">Ryan Chung</a><span class="band-rest"> // Trace</span></header>
+
+  <a class="back" href="#projects">← All projects</a>
+
+  <h1 class="proj-title">Trace</h1>
+  <p class="proj-summary">See where a connection spends its time—and where it fails.</p>
+  <p class="proj-date">Dec 2026</p>
+  <p class="stack">Go // net/http // httptrace // JSON // GitHub Actions</p>
+  <a class="gh-link" href="https://github.com/ryanchungg/trace" target="_blank" rel="noopener">View on GitHub →</a>
+
+  <section class="section">
+    <h2>Problem</h2>
+    <ul class="blist">
+      <li>A slow request or timeout tells you little about which part of the connection went wrong</li>
+      <li>Intermittent failures are hard to investigate from a single request</li>
+      <li>I wanted a local tool to break down connection timings and compare results over time</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>Constraints</h2>
+    <ul class="blist">
+      <li>Keep checks bounded with deadlines, cancellation, and limited response reads</li>
+      <li>Distinguish missing measurements from successful phases and preserve separate connection attempts</li>
+      <li>Run locally with Go’s standard library and bounded history for long-running checks</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>Solution</h2>
+    <ul class="blist">
+      <li>Use Go’s HTTP trace callbacks to record DNS, TCP, TLS, response-wait, and body-read timings</li>
+      <li>Classify failures from observed events, then summarize repeated checks or save reports for comparison</li>
+      <li>Add watch mode and paired IPv4/IPv6 checks while preserving hostname routing and certificate verification</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>What the user gets</h2>
+    <ul class="blist">
+      <li>See the observed failure stage and timing breakdown in a terminal report</li>
+      <li>Watch for intermittent failures or compare saved runs before and after a change</li>
+      <li>Export JSON or JSONL reports for further analysis</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>System design</h2>
+    <a class="sys-diagram-light" href="assets/trace-architecture.svg" target="_blank" rel="noopener" aria-label="Open full-size Trace system diagram"><img class="sys-diagram" src="assets/trace-architecture.svg" width="1280" height="650" alt="Trace system design: check, watch, and family commands run HTTP requests with deadlines. Trace callbacks record DNS, TCP, TLS, response-wait, and body-read events. Frozen snapshots feed report analysis. Watch repeats checks, while compare reads saved reports." /></a>
+    <a class="sys-diagram-dark" href="assets/trace-architecture-dark.svg" target="_blank" rel="noopener" aria-label="Open full-size Trace system diagram"><img class="sys-diagram" src="assets/trace-architecture-dark.svg" width="1280" height="650" alt="Trace system design: check, watch, and family commands run HTTP requests with deadlines. Trace callbacks record DNS, TCP, TLS, response-wait, and body-read events. Frozen snapshots feed report analysis. Watch repeats checks, while compare reads saved reports." /></a>
+    <p class="flow-caption">Open the diagram to view it at full size.</p>
+  </section>
+
+  <section class="section">
+    <h2>Validation</h2>
+    <ul class="blist">
+      <li>A 30-minute local HTTP soak test completed 1,800 cycles with zero failed requests or skipped starts</li>
+      <li>Repeated-cancellation tests verified cleanup across 200 canceled requests</li>
+    </ul>
+  </section>
 </main>
 
 <!-- ================= PROJECT PAGE: sift ================= -->
